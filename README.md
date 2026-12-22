@@ -1,65 +1,16 @@
-# Rep2Watt: Smart Energy Generating Lat Pulldown System
+# React + Vite
 
-Rep2Watt is an IoT-enabled fitness technology platform that converts kinetic energy from gym workout equipment (such as a lat pulldown machine) into measurable electrical energy. It features real-time telemetry, workout performance analytics, energy tracking, and an interactive web dashboard.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-## 🌟 Architecture Overview
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-```
- Gym Equipment + Sensors
-        ↓
-     ESP32 Central Controller (GPIO / ADC)
-        ├──────────────────────┬──────────────────────┐
-        ↓                      ↓                      ↓
-   SSD1306 OLED           ThingSpeak Cloud      Local / REST API
-                               ↓                      ↓
-                         React Web App  ←→  Express.js Backend + MongoDB
-                                            (Socket.io Real-time Telemetry)
-```
+## React Compiler
 
----
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 📂 Project Structure
+## Expanding the ESLint configuration
 
-- **`esp32/` & `hardware/`**: Firmware for ESP32 central controller (`Rep2Watt_ESP32.ino`) reading Hall effect sensor (reps), ACS712 current sensor, voltage divider, and sending data to ThingSpeak and OLED.
-- **`backend/`**: Node.js & Express API with MongoDB, JWT authentication, Socket.io live streaming, and workout/energy analytics endpoints.
-- **`frontend/`**: Vite + React modern web application with Tailwind CSS, Recharts analytics, real-time telemetry display, and workout history.
-
----
-
-## 🚀 Getting Started
-
-### 1. Backend Setup
-
-```bash
-cd backend
-npm install
-cp .env.example .env
-# Edit .env with your MongoDB URI and JWT Secret
-npm start
-```
-
-### 2. Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### 3. ESP32 Firmware
-
-1. Open `hardware/Rep2Watt_ESP32.ino` in Arduino IDE.
-2. Install required libraries:
-   - Adafruit GFX Library
-   - Adafruit SSD1306
-   - ArduinoJson
-3. Configure Wi-Fi SSID, Password, and ThingSpeak API keys.
-4. Upload to the ESP32 board.
-
----
-
-## 🔒 Security Note
-
-Never commit `.env` files, production credentials, or private API keys to GitHub. Use `.env.example` as a template for environment configuration.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
